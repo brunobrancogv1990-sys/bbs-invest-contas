@@ -1,0 +1,13 @@
+{
+  "description": "Contas do BBS Invest: cadastro, login, painel admin, bloqueio e liberação de 30 dias. Node puro, sem dependências.",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "bbs-invest-backend",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "version": "1.0.0"
+}
