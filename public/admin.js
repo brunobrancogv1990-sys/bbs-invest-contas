@@ -50,5 +50,40 @@ async function carregar() {
   }
 }
 
+async function criarSenha(event) {
+  event.preventDefault();
+  const senha = $('setupSenha').value;
+  const confirmarSenha = $('setupConfirmar').value;
+  if (senha.length < 8) { $('msg').textContent = 'A senha precisa ter pelo menos 8 caracteres.'; return; }
+  if (senha !== confirmarSenha) { $('msg').textContent = 'As senhas não conferem. Digite a mesma senha nos dois campos.'; return; }
+  try {
+    const data = await api('/api/admin/setup', {
+      method: 'POST',
+      body: JSON.stringify({ senha, confirmarSenha }),
+    });
+    localStorage.setItem('bbs_token', data.token);
+    $('setup').hidden = true;
+    $('painel').hidden = false;
+    $('msg').textContent = 'Senha criada. Bem-vindo ao painel!';
+    await carregar();
+  } catch (err) { $('msg').textContent = err.message; }
+}
+
+async function iniciar() {
+  try {
+    const status = await api('/api/admin/setup');
+    if (status.email) $('setupEmail').textContent = status.email;
+    if (status.precisaCriarSenha) {
+      $('setup').hidden = false;
+      $('painel').hidden = true;
+      return;
+    }
+  } catch { /* se a consulta falhar, mostra o painel como antes */ }
+  $('setup').hidden = true;
+  $('painel').hidden = false;
+  await carregar();
+}
+
+$('setup').addEventListener('submit', criarSenha);
 $('atualizar').addEventListener('click', carregar);
-carregar();
+iniciar();
