@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBS Invest — Painel do administrador</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b1220">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="wide">
+  <h1>Painel do BBS Invest</h1>
+  <p class="sub">Quem pagou, quem está ativo e quem venceu. Um toque para liberar ou bloquear.</p>
+  <p class="msg" id="msg" role="status"></p>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Cliente</th><th>Ativo agora</th><th>Último login</th><th>Pago até</th><th>Situação</th><th>Ações</th></tr></thead>
+    <tbody id="linhas"><tr><td colspan="6">Carregando…</td></tr></tbody>
+  </table></div>
+  <p><button class="btn ghost" id="atualizar">Atualizar lista</button>
+     <a class="btn ghost" href="/">Voltar</a></p>
+</main>
+<script src="/admin.js"></script>
+</body>
+</html>

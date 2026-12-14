@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BBS Invest — Entrar</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0b1220">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main class="card">
+  <h1>📈 BBS Invest</h1>
+  <p class="sub">Acesso por assinatura: <strong>R$ 29,90/mês</strong></p>
+
+  <div id="logado" hidden>
+    <p id="status"></p>
+    <p><a class="btn" id="linkAdmin" href="/admin.html" hidden>Abrir painel do administrador</a></p>
+    <button id="sair" class="btn ghost">Sair</button>
+  </div>
+
+  <form id="form">
+    <label>Nome (só no cadastro)<input id="nome" autocomplete="name"></label>
+    <label>E-mail<input id="email" type="email" required autocomplete="email"></label>
+    <label>Senha<input id="senha" type="password" required minlength="8" autocomplete="current-password"></label>
+    <button class="btn" id="entrar" type="submit">Entrar</button>
+    <button class="btn ghost" id="cadastrar" type="button">Criar conta</button>
+    <p class="msg" id="msg" role="status"></p>
+  </form>
+  <p class="small">Funciona no Android, iPhone e computador, direto no navegador. Dá para adicionar à tela inicial como aplicativo.</p>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+'use strict';
+const $ = (id) => document.getElementById(id);
+const token = () => localStorage.getItem('bbs_token') || '';
+const fmt = (d) => (d ? new Date(d).toLocaleString('pt-BR') : '—');
+const fmtDia = (d) => (d ? new Date(d).toLocaleDateString('pt-BR') : '—');
+
+async function api(path, options = {}) {
+  const res = await fetch(path, {
+    ...options,
+    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token()}` },
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.erro || 'Algo deu errado.');
+  return data;
+}
+
+async function acao(id, nome) {
+  try {
+    await api(`/api/admin/users/${id}/${nome}`, { method: 'POST', body: '{}' });
+    await carregar();
+  } catch (err) { $('msg').textContent = err.message; }
+}
+
+async function carregar() {
+  try {
+    const { usuarios } = await api('/api/admin/users');
+    $('msg').textContent = usuarios.length ? '' : 'Nenhum cliente cadastrado ainda.';
+    $('linhas').innerHTML = usuarios.map((u) => {
+      const situacao = u.bloqueado ? '<span class="tag bad">Bloqueado</span>'
+        : u.acessoAtivo ? '<span class="tag ok">Pago / ativo</span>'
+        : '<span class="tag wait">Aguardando pagamento</span>';
+      return `<tr>
+        <td><strong>${u.nome || ''}</strong><br>${u.email}</td>
+        <td>${u.ativoAgora ? '🟢 Sim' : '⚪ Não'}</td>
+        <td>${fmt(u.ultimoLogin)}</td>
+        <td>${fmtDia(u.pagoAte)}</td>
+        <td>${situacao}</td>
+        <td>
+          <button class="b-green" data-id="${u.id}" data-acao="grant-30d">Liberar 30 dias</button>
+          ${u.bloqueado
+            ? `<button class="b-blue" data-id="${u.id}" data-acao="unblock">Desbloquear</button>`
+            : `<button class="b-red" data-id="${u.id}" data-acao="block">Bloquear</button>`}
+        </td></tr>`;
+    }).join('') || '<tr><td colspan="6">Nenhum cliente cadastrado ainda.</td></tr>';
+    document.querySelectorAll('button[data-acao]').forEach((b) =>
+      b.addEventListener('click', () => acao(b.dataset.id, b.dataset.acao)));
+  } catch (err) {
+    $('msg').textContent = `${err.message} Entre como administrador na página inicial.`;
+    $('linhas').innerHTML = '';
+  }
+}
+
+$('atualizar').addEventListener('click', carregar);
+carregar();
