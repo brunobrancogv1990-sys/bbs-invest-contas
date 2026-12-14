@@ -11,6 +11,12 @@ h1 { margin: 0 0 6px; font-size: 1.6rem; }
 label { display: block; margin: 12px 0; font-size: .95rem; }
 input { width: 100%; margin-top: 6px; padding: 13px; font-size: 1rem; border-radius: 12px;
   border: 1px solid #2b3d5f; background: #0b1220; color: #e8eef7; }
+.senha-wrap { position: relative; display: block; }
+.senha-wrap input { padding-right: 54px; }
+.olho { position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  margin-top: 3px; width: 42px; height: 42px; border: 0; border-radius: 10px;
+  background: transparent; font-size: 1.25rem; cursor: pointer; line-height: 1; }
+.olho:focus-visible { outline: 2px solid #16a34a; outline-offset: 2px; }
 .btn { display: inline-block; width: 100%; text-align: center; margin: 8px 0; padding: 14px;
   font-size: 1.05rem; font-weight: 700; border: 0; border-radius: 12px; cursor: pointer;
   background: #16a34a; color: #fff; text-decoration: none; }

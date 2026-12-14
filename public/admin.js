@@ -24,7 +24,8 @@ async function acao(id, nome) {
 async function carregar() {
   try {
     const { usuarios } = await api('/api/admin/users');
-    $('msg').textContent = usuarios.length ? '' : 'Nenhum cliente cadastrado ainda.';
+    const vazio = 'Nenhum cliente ainda. Quando alguém criar conta, ela aparece aqui com os botões Liberar 30 dias, Bloquear e Desbloquear.';
+    $('msg').textContent = usuarios.length ? '' : vazio;
     $('linhas').innerHTML = usuarios.map((u) => {
       const situacao = u.bloqueado ? '<span class="tag bad">Bloqueado</span>'
         : u.acessoAtivo ? '<span class="tag ok">Pago / ativo</span>'
@@ -41,7 +42,7 @@ async function carregar() {
             ? `<button class="b-blue" data-id="${u.id}" data-acao="unblock">Desbloquear</button>`
             : `<button class="b-red" data-id="${u.id}" data-acao="block">Bloquear</button>`}
         </td></tr>`;
-    }).join('') || '<tr><td colspan="6">Nenhum cliente cadastrado ainda.</td></tr>';
+    }).join('') || `<tr><td colspan="6">${vazio}</td></tr>`;
     document.querySelectorAll('button[data-acao]').forEach((b) =>
       b.addEventListener('click', () => acao(b.dataset.id, b.dataset.acao)));
   } catch (err) {
